@@ -1,0 +1,63 @@
+<h1>Ustozlar royxati</h1>
+<hr>
+<a href="/">Bosh sahifa</a>
+<hr>
+{% for ustoz in ustozlar %}
+  { forloop.counter }} . {{ ustoz.ism }}
+  <a href="/ustozlar/{{ ustoz.id }}/delete/">
+    <button>Ochirish</button>
+  </a>
+<br>
+<br>
+{% endfor %}
+<h1>
+  <form method="GET">
+    <input type="text"
+           name="ustoz_ismi"
+           placeholder="Ustoz ismini kiriting"
+           value="{{ ustoz_qidiruvi }}">
+    <button>Qidirish</button>
+  </form>
+</h1>
+<form method="POST">
+  {% csrf_token %}
+  <label for="ism">Ism :</label>
+  <input type="text" name="ism" id="ism">
+  <hr>
+  <label for="yosh">Yosh :</label>
+  <input type="text" name="yosh" id="yosh">
+  <hr>
+  <label>Jins :</label>
+  <select name="jins">
+    <option value="Erkak">Erkak</option>
+    <option value="Ayol">Ayol</option>
+  </select>
+  <label>Daraja :</label>
+  <select name="daraja">
+    <option value="Bakalavr">Bakalavr</option>
+    <option value="Magistr">Magistr</option>
+  </select>
+  <label>Fanlar :</label>
+  <select name="fan">
+    {% for fan in fanlar %}
+    <option value="{{ fan.id}}">{{ fan.nom }}</option>
+    {% endfor %}
+  </select>
+  <button>Qoshish</button>
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,60 @@
+<h1>Fanlar royxati</h1>
+<hr>
+<a href="/">Bosh sahifa</a>
+<hr>
+{% for fan in fanlar %}
+<ol>
+  {{ forloop.counter }} . {{ fan }} ----- |{{ fan.asosiy }}| ----- {{ fan.yonalish }}
+  <button>
+    <a href="/fanlar/{{ fan.id }}/delete/confirm/">Ochirish</a>
+  </button>
+</ol>
+{% endfor %}
+<hr>
+<form method="GET">
+  <input type="text"
+         name="fan_nomi"
+         placeholder="Fan nomini kiriting"
+         value="{{ fan_qidiruvi }}">
+  <button>Qidirish</button>
+  </form>
+<hr>
+<form method="POST">
+  {% csrf_token %}
+  <label for="nom">Nom :</label>
+  <input type="text" name="nom" id="nom">
+  <label for="asosiy">Asosiy :</label>
+  <input type="checkbox" name="asosiy" id="asosiy">
+  <label for="yonalish">Yonalish:</label>
+  <select name="yonalish" id="yonalish">
+    {% for yonalish in yonalishnew %}
+    <option value="{{ yonalish.id }}">{{ yonalish.nom }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Qoshish</button>
+</form>
+<hr>
+<form method="GET">
+  <label>Fanlarning muhimlik darajasi boyicha filterlash :</label>
+  <select name="asosiy">
+    <option value="hammasi" {% if asosiy_f_search == 'hammasi' %} selected {% endif %}>Hammasi</option>
+    <option value="asosiy_fan" {% if asosiy_f_search == 'asosiy_fan' %} selected {% endif %}>Asosiy</option>
+    <option value="asosiy_b_fan" {% if asosiy_f_search == 'asosiy_b_fan' %} selected {% endif %}>Asosiy bolmagan</option>
+  </select>
+  <button type="submit">Amalga oshirish</button>
+</form>
+<hr>
+<form method="GET">
+  <label>Yonalish boyicha filterlash :</label>
+  <select name="yonalish">
+    {% for yon in yonalishnew %}
+    <option value="{{ yon.id }}">{{ yon.nom }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Bajarish</button>
+</form>
+<!--<form method="GET">-->
+<!--  -->
+<!--</form>-->
+
+
